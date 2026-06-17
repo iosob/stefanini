@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard Admin | Stefanini</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar" role="navigation" aria-label="Meniu admin">
+      <div class="admin-sidebar__header">
+        <div class="admin-sidebar__brand">
+          <div class="login-card__mark" style="width:32px;height:32px;font-size:0.875rem" aria-hidden="true">S</div>
+          <span>Stefanini Admin</span>
+        </div>
+      </div>
+      <nav class="admin-sidebar__nav">
+        <button class="admin-nav-item is-active" data-panel="dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Dashboard
+        </button>
+        <button class="admin-nav-item" data-panel="pages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          Pagini
+        </button>
+        <button class="admin-nav-item" data-panel="seo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          SEO
+        </button>
+        <button class="admin-nav-item" data-panel="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          Setări
+        </button>
+      </nav>
+      <div class="admin-sidebar__footer">
+        <button class="admin-nav-item" id="logout-btn" style="color:#F87171">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          Deconectare
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-header">
+        <div style="display:flex;align-items:center;gap:1rem">
+          <button class="admin-sidebar-toggle" id="sidebar-toggle" aria-label="Deschide meniul">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <h1 class="admin-header__title">Dashboard</h1>
+        </div>
+        <div class="admin-header__actions">
+          <a href="index.html" target="_blank" class="btn-admin btn-admin--secondary btn-admin--sm">Vezi site-ul</a>
+          <div class="admin-header__user">
+            <div class="admin-header__avatar" aria-hidden="true">A</div>
+            <span>Administrator</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <!-- Dashboard Panel -->
+        <section id="panel-dashboard" class="admin-panel is-active" aria-label="Dashboard">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-card__label">Vizitatori totali</div>
+              <div class="stat-card__value" id="stat-visitors">0</div>
+              <div class="stat-card__change stat-card__change--up">Din LocalStorage</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__label">Pagini vizualizate</div>
+              <div class="stat-card__value" id="stat-pageviews">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__label">Timp petrecut</div>
+              <div class="stat-card__value" id="stat-timespent">0s</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__label">Pagini unice</div>
+              <div class="stat-card__value" id="stat-pages">0</div>
+            </div>
+          </div>
+
+          <div class="charts-row">
+            <div class="chart-card">
+              <h2 class="chart-card__title">Vizitatori — ultimele 7 zile</h2>
+              <canvas id="visitors-chart" class="chart-canvas" role="img" aria-label="Grafic vizitatori"></canvas>
+            </div>
+            <div class="chart-card">
+              <h2 class="chart-card__title">Top pagini</h2>
+              <canvas id="pages-chart" class="chart-canvas" role="img" aria-label="Grafic pagini vizualizate"></canvas>
+            </div>
+          </div>
+
+          <div class="admin-card">
+            <h2 class="admin-card__title">Activitate recentă</h2>
+            <p class="admin-card__desc">Ultimele acțiuni înregistrate pe website</p>
+            <ul class="activity-list" id="activity-feed"></ul>
+          </div>
+        </section>
+
+        <!-- Pages Panel -->
+        <section id="panel-pages" class="admin-panel" aria-label="Management pagini">
+          <div class="admin-card">
+            <h2 class="admin-card__title">Secțiunea Hero</h2>
+            <p class="admin-card__desc">Modifică conținutul principal de pe pagina de start</p>
+            <form id="hero-form">
+              <div class="admin-form-group">
+                <label for="badge">Badge</label>
+                <input type="text" id="badge" name="badge">
+              </div>
+              <div class="admin-form-group">
+                <label for="title">Titlu (HTML permis: &lt;em&gt;)</label>
+                <input type="text" id="title" name="title">
+              </div>
+              <div class="admin-form-group">
+                <label for="description">Descriere</label>
+                <textarea id="description" name="description"></textarea>
+              </div>
+              <div class="admin-form-row">
+                <div class="admin-form-group">
+                  <label for="ctaPrimary">CTA Principal</label>
+                  <input type="text" id="ctaPrimary" name="ctaPrimary">
+                </div>
+                <div class="admin-form-group">
+                  <label for="ctaSecondary">CTA Secundar</label>
+                  <input type="text" id="ctaSecondary" name="ctaSecondary">
+                </div>
+              </div>
+              <div class="admin-form-row">
+                <div class="admin-form-group">
+                  <label for="stat1Value">Stat 1 Valoare</label>
+                  <input type="text" id="stat1Value" name="stat1Value">
+                </div>
+                <div class="admin-form-group">
+                  <label for="stat1Label">Stat 1 Etichetă</label>
+                  <input type="text" id="stat1Label" name="stat1Label">
+                </div>
+              </div>
+              <button type="submit" class="btn-admin btn-admin--primary">Salvează Hero</button>
+            </form>
+          </div>
+
+          <div class="admin-card">
+            <h2 class="admin-card__title">Servicii</h2>
+            <p class="admin-card__desc">Editează cardurile de servicii de pe homepage</p>
+            <div id="services-editor"></div>
+            <button type="button" id="save-services" class="btn-admin btn-admin--primary" style="margin-top:1rem">Salvează servicii</button>
+          </div>
+
+          <div class="admin-card">
+            <h2 class="admin-card__title">Testimoniale</h2>
+            <p class="admin-card__desc">Editează testimoniale și metrici</p>
+            <div id="testimonials-editor"></div>
+            <button type="button" id="save-testimonials" class="btn-admin btn-admin--primary" style="margin-top:1rem">Salvează testimoniale</button>
+          </div>
+
+          <div class="admin-card">
+            <h2 class="admin-card__title">Date de contact</h2>
+            <form id="contact-form-admin">
+              <div class="admin-form-row">
+                <div class="admin-form-group">
+                  <label for="contact-email">Email</label>
+                  <input type="email" id="contact-email" name="email">
+                </div>
+                <div class="admin-form-group">
+                  <label for="contact-phone">Telefon RO</label>
+                  <input type="text" id="contact-phone" name="phone">
+                </div>
+              </div>
+              <div class="admin-form-row">
+                <div class="admin-form-group">
+                  <label for="contact-phoneMd">Telefon MD</label>
+                  <input type="text" id="contact-phoneMd" name="phoneMd">
+                </div>
+                <div class="admin-form-group">
+                  <label for="contact-hours">Program</label>
+                  <input type="text" id="contact-hours" name="hours">
+                </div>
+              </div>
+              <div class="admin-form-group">
+                <label for="contact-address">Adresă România</label>
+                <input type="text" id="contact-address" name="address">
+              </div>
+              <div class="admin-form-group">
+                <label for="contact-addressMd">Adresă Moldova</label>
+                <input type="text" id="contact-addressMd" name="addressMd">
+              </div>
+              <button type="submit" class="btn-admin btn-admin--primary">Salvează contact</button>
+            </form>
+          </div>
+
+          <div class="admin-card">
+            <h2 class="admin-card__title">Rețele sociale</h2>
+            <form id="social-form">
+              <div class="admin-form-row">
+                <div class="admin-form-group">
+                  <label for="social-linkedin">LinkedIn</label>
+                  <input type="url" id="social-linkedin" name="linkedin">
+                </div>
+                <div class="admin-form-group">
+                  <label for="social-twitter">Twitter / X</label>
+                  <input type="url" id="social-twitter" name="twitter">
+                </div>
+              </div>
+              <div class="admin-form-row">
+                <div class="admin-form-group">
+                  <label for="social-youtube">YouTube</label>
+                  <input type="url" id="social-youtube" name="youtube">
+                </div>
+                <div class="admin-form-group">
+                  <label for="social-facebook">Facebook</label>
+                  <input type="url" id="social-facebook" name="facebook">
+                </div>
+              </div>
+              <button type="submit" class="btn-admin btn-admin--primary">Salvează social</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- SEO Panel -->
+        <section id="panel-seo" class="admin-panel" aria-label="Management SEO">
+          <div class="admin-card">
+            <h2 class="admin-card__title">Meta Date SEO</h2>
+            <p class="admin-card__desc">Configurează titluri și descrieri pentru fiecare pagină</p>
+            <form id="seo-form">
+              <h3 style="font-size:0.9375rem;font-weight:600;margin:1.5rem 0 1rem">Pagina principală</h3>
+              <div class="admin-form-group">
+                <label>Title</label>
+                <input type="text" data-seo-page="home" data-seo-field="title">
+              </div>
+              <div class="admin-form-group">
+                <label>Description</label>
+                <textarea data-seo-page="home" data-seo-field="description"></textarea>
+              </div>
+
+              <h3 style="font-size:0.9375rem;font-weight:600;margin:1.5rem 0 1rem">Despre noi</h3>
+              <div class="admin-form-group">
+                <label>Title</label>
+                <input type="text" data-seo-page="about" data-seo-field="title">
+              </div>
+              <div class="admin-form-group">
+                <label>Description</label>
+                <textarea data-seo-page="about" data-seo-field="description"></textarea>
+              </div>
+
+              <h3 style="font-size:0.9375rem;font-weight:600;margin:1.5rem 0 1rem">Servicii</h3>
+              <div class="admin-form-group">
+                <label>Title</label>
+                <input type="text" data-seo-page="services" data-seo-field="title">
+              </div>
+              <div class="admin-form-group">
+                <label>Description</label>
+                <textarea data-seo-page="services" data-seo-field="description"></textarea>
+              </div>
+
+              <h3 style="font-size:0.9375rem;font-weight:600;margin:1.5rem 0 1rem">Soluții</h3>
+              <div class="admin-form-group">
+                <label>Title</label>
+                <input type="text" data-seo-page="solutions" data-seo-field="title">
+              </div>
+              <div class="admin-form-group">
+                <label>Description</label>
+                <textarea data-seo-page="solutions" data-seo-field="description"></textarea>
+              </div>
+
+              <h3 style="font-size:0.9375rem;font-weight:600;margin:1.5rem 0 1rem">Cariere</h3>
+              <div class="admin-form-group">
+                <label>Title</label>
+                <input type="text" data-seo-page="careers" data-seo-field="title">
+              </div>
+              <div class="admin-form-group">
+                <label>Description</label>
+                <textarea data-seo-page="careers" data-seo-field="description"></textarea>
+              </div>
+
+              <h3 style="font-size:0.9375rem;font-weight:600;margin:1.5rem 0 1rem">Contact</h3>
+              <div class="admin-form-group">
+                <label>Title</label>
+                <input type="text" data-seo-page="contact" data-seo-field="title">
+              </div>
+              <div class="admin-form-group">
+                <label>Description</label>
+                <textarea data-seo-page="contact" data-seo-field="description"></textarea>
+              </div>
+
+              <button type="submit" class="btn-admin btn-admin--primary">Salvează SEO</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Settings Panel -->
+        <section id="panel-settings" class="admin-panel" aria-label="Setări cont">
+          <div class="admin-card">
+            <h2 class="admin-card__title">Setări cont administrator</h2>
+            <p class="admin-card__desc">Schimbă email-ul și parola de autentificare</p>
+            <form id="settings-form">
+              <div class="admin-form-group">
+                <label for="settings-email">Email administrator</label>
+                <input type="email" id="settings-email" name="email" required>
+              </div>
+              <div class="admin-form-group">
+                <label for="settings-password">Parolă nouă (minim 8 caractere)</label>
+                <input type="password" id="settings-password" name="password" autocomplete="new-password">
+              </div>
+              <div class="admin-form-group">
+                <label for="settings-confirm">Confirmă parola</label>
+                <input type="password" id="settings-confirm" name="confirmPassword" autocomplete="new-password">
+              </div>
+              <button type="submit" class="btn-admin btn-admin--primary">Salvează setări</button>
+            </form>
+          </div>
+
+          <div class="admin-card">
+            <h2 class="admin-card__title">Resetare date</h2>
+            <p class="admin-card__desc">Resetează conținutul la valorile implicite</p>
+            <button type="button" id="reset-content" class="btn-admin btn-admin--danger">Resetează conținut</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    document.getElementById('reset-content').addEventListener('click', function() {
+      if (confirm('Sigur doriți să resetați tot conținutul la valorile implicite?')) {
+        localStorage.removeItem('stefanini_content');
+        location.reload();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Acces Website | Stefanini</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: #F8F9FB;
+      color: #0B1220;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid rgba(11, 18, 32, 0.08);
+      border-radius: 16px;
+      padding: 2.5rem;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 12px 32px rgba(11, 18, 32, 0.08);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      margin-bottom: 2rem;
+      font-weight: 700;
+      font-size: 1.125rem;
+    }
+    .logo__mark {
+      width: 36px;
+      height: 36px;
+      background: #0057FF;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+    }
+    h1 {
+      font-size: 1.375rem;
+      margin-bottom: 0.5rem;
+    }
+    p {
+      color: #6B7C93;
+      font-size: 0.9375rem;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .links a {
+      display: block;
+      padding: 0.875rem 1.25rem;
+      background: #0057FF;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-align: center;
+      transition: background 150ms;
+    }
+    .links a:hover { background: #0041CC; }
+    .links a.secondary {
+      background: #EEF1F6;
+      color: #0B1220;
+    }
+    .links a.secondary:hover { background: #E2E8F0; }
+    .credentials {
+      background: #F8F9FB;
+      border-radius: 10px;
+      padding: 1.25rem;
+      font-size: 0.875rem;
+    }
+    .credentials h2 {
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6B7C93;
+      margin-bottom: 0.75rem;
+    }
+    .credentials dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.5rem 1rem;
+    }
+    .credentials dt {
+      font-weight: 600;
+      color: #3D4F6F;
+    }
+    .credentials dd {
+      font-family: 'SF Mono', Monaco, Consolas, monospace;
+      color: #0B1220;
+    }
+    .note {
+      margin-top: 1.5rem;
+      font-size: 0.8125rem;
+      color: #6B7C93;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo">
+      <div class="logo__mark" aria-hidden="true">S</div>
+      <span>Stefanini</span>
+    </div>
+
+    <h1>Acces rapid</h1>
+    <p>Deschide website-ul sau panoul de administrare. Nu este nevoie de server — dublu-click pe orice link.</p>
+
+    <nav class="links" aria-label="Link-uri acces">
+      <a href="index.html">Pagina principală</a>
+      <a href="admin-login.html" class="secondary">Panou Admin</a>
+    </nav>
+
+    <section class="credentials" aria-labelledby="cred-title">
+      <h2 id="cred-title">Date autentificare admin</h2>
+      <dl>
+        <dt>Email</dt>
+        <dd>admin@company.com</dd>
+        <dt>Parolă</dt>
+        <dd>Admin2026!</dd>
+      </dl>
+    </section>
+
+    <p class="note">Poți schimba emailul și parola din Admin → Setări, după prima autentificare.</p>
+  </main>
+</body>
+</html>
